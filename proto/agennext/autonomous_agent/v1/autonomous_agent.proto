@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package agennext.autonomous_agent.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Autonomous-Agent/gen/go/agennext/autonomous_agent/v1;autonomousagentv1";
+
+enum AutonomousAgentStatus {
+  AUTONOMOUS_AGENT_STATUS_UNSPECIFIED = 0;
+  AUTONOMOUS_AGENT_STATUS_DRAFT = 1;
+  AUTONOMOUS_AGENT_STATUS_PROPOSED = 2;
+  AUTONOMOUS_AGENT_STATUS_VALIDATED = 3;
+  AUTONOMOUS_AGENT_STATUS_ACTIVE = 4;
+  AUTONOMOUS_AGENT_STATUS_BLOCKED = 5;
+  AUTONOMOUS_AGENT_STATUS_FROZEN = 6;
+  AUTONOMOUS_AGENT_STATUS_CHALLENGED = 7;
+  AUTONOMOUS_AGENT_STATUS_RETIRED = 8;
+  AUTONOMOUS_AGENT_STATUS_ARCHIVED = 9;
+}
+
+enum AutonomyLevel {
+  AUTONOMY_LEVEL_UNSPECIFIED = 0;
+  AUTONOMY_LEVEL_OBSERVE_ONLY = 1;
+  AUTONOMY_LEVEL_RECOMMEND = 2;
+  AUTONOMY_LEVEL_PROPOSE = 3;
+  AUTONOMY_LEVEL_EXECUTE_APPROVED = 4;
+  AUTONOMY_LEVEL_SUPERVISED_OPERATION = 5;
+}
+
+enum AutonomousActionStatus {
+  AUTONOMOUS_ACTION_STATUS_UNSPECIFIED = 0;
+  AUTONOMOUS_ACTION_STATUS_PROPOSED = 1;
+  AUTONOMOUS_ACTION_STATUS_VALIDATED = 2;
+  AUTONOMOUS_ACTION_STATUS_AUTHORIZED = 3;
+  AUTONOMOUS_ACTION_STATUS_RUNNING = 4;
+  AUTONOMOUS_ACTION_STATUS_COMPLETED = 5;
+  AUTONOMOUS_ACTION_STATUS_REJECTED = 6;
+  AUTONOMOUS_ACTION_STATUS_FAILED = 7;
+  AUTONOMOUS_ACTION_STATUS_FROZEN = 8;
+}
+
+message AutonomousAgent {
+  string id = 1;
+  string name = 2;
+  string owner = 3;
+  string boundary_id = 4;
+  AutonomyLevel autonomy_level = 5;
+  repeated string capabilities = 6;
+  repeated string constraints = 7;
+  repeated string required_guards = 8;
+  repeated string required_checks = 9;
+  repeated string evidence_refs = 10;
+  AutonomousAgentStatus status = 11;
+  google.protobuf.Timestamp registered_at = 12;
+}
+
+message AutonomousObjective {
+  string id = 1;
+  string agent_id = 2;
+  string objective = 3;
+  string scope = 4;
+  repeated string success_criteria = 5;
+  repeated string constraints = 6;
+  repeated string evidence_requirements = 7;
+  AutonomousAgentStatus status = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message AutonomousActionProposal {
+  string id = 1;
+  string agent_id = 2;
+  string objective_id = 3;
+  string action = 4;
+  string target = 5;
+  repeated string inputs = 6;
+  repeated string constraints = 7;
+  repeated string guard_refs = 8;
+  repeated string check_refs = 9;
+  repeated string evidence_refs = 10;
+  AutonomousActionStatus status = 11;
+  google.protobuf.Timestamp proposed_at = 12;
+}
+
+message AutonomousActionResult {
+  string id = 1;
+  string proposal_id = 2;
+  AutonomousActionStatus status = 3;
+  repeated string outputs = 4;
+  repeated string evidence_refs = 5;
+  repeated string trace_refs = 6;
+  string reconciliation_ref = 7;
+  google.protobuf.Timestamp completed_at = 8;
+}
+
+message AutonomousEscalation {
+  string id = 1;
+  string agent_id = 2;
+  string subject = 3;
+  string reason = 4;
+  repeated string evidence_refs = 5;
+  string accountable_human = 6;
+  google.protobuf.Timestamp escalated_at = 7;
+}
